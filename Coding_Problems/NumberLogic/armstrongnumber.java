@@ -2,6 +2,10 @@ package Coding_Problems.NumberLogic;
 
 import java.util.*;
 
+// Armstrong Number
+// Time Complexity:O(d) where d is number of digits
+// Space Complexity:O(1) as variables used are constant
+
 public class armstrongnumber {
     public static void main(String args[]) {
         System.out.println("Enter Number");
