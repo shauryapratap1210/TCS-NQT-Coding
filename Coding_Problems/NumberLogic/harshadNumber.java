@@ -1,3 +1,4 @@
+package Coding_Problems.NumberLogic;
 // A number which is divisible by sum of its digits 
 
 // O(d):d is number of digits
