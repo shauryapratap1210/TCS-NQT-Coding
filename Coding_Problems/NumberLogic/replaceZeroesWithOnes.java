@@ -40,5 +40,9 @@ public class replaceZeroesWithOnes {
 
         }
         System.out.println("The Updated Number is " + result);
+
+        // Time Complexity:O(d) where d is number of digits
+        // Space Complexity:O(1) where only fixed variables are used
+
     }
 }
