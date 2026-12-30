@@ -6,12 +6,30 @@ import java.util.*;
 
 public class NPassengersKseats {
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
         System.out.println("Enter Passengers in n and Seats in r : ");
         System.out.println("Enter Passengers : ");
         long n = sc.nextInt();
         System.out.println("Enter Seats: ");
         long r = sc.nextInt();
+        /*
+         * Brute Force :O(N)
+         * long num=fact(n);
+         * long den=fact(n-r);
+         * return num/den;
+         * 
+         * long fact(int n){
+         * long ans=1;
+         * for(int i=1;i<=n;i++){
+         * ans=ans*i;
+         * return ans;
+         * 
+         * }
+         * 
+         * 
+         * }
+         */
         long ans = 1;
         long MOD = 1000000007;
         for (long i = n - r + 1; i <= n; i++) {
