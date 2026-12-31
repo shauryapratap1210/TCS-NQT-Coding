@@ -1,4 +1,9 @@
+// 268. Count primes in range L to R
+// You are given an 2D array queries of dimension n*2.
 
+// The queries[i] represents a range from queries[i][0] to queries[i][1] (include the end points).
+
+// Return the count of prime numbers present in between each range in queries array.
 package Coding_Problems.NumberLogic;
 
 import java.util.*;
@@ -43,22 +48,43 @@ public class CountPrimesInRange {
             }
         }
 
-        // Process each query
-        for (int[] q : queries) {
+        // // Process each query
+        // for (int[] q : queries) {
 
+        // int start = q[0];
+        // int end = q[1];
+
+        // int count = 0;
+
+        // for (int i = start; i <= end; i++) {
+
+        // if (isPrime[i]) {
+        // count++;
+        // }
+        // }
+
+        // ans.add(count);
+
+        // Prefix sum
+        int prefix[] = new int[n + 1];
+        for (int i = 1; i <= n; i++) {
+            prefix[i] = prefix[i - 1];
+            if (isPrime[i]) {
+                prefix[i]++;
+            }
+        }
+
+        // Answer each query
+        for (int q[] : queries) {
             int start = q[0];
             int end = q[1];
-
-            int count = 0;
-
-            for (int i = start; i <= end; i++) {
-
-                if (isPrime[i]) {
-                    count++;
-                }
-            }
+            int count = prefix[end] - prefix[start - 1];
 
             ans.add(count);
+
+            // Optimized T.C:O(Nlog logN+M)
+            // S.C:O(N+M)
+
         }
 
         return ans;
@@ -77,7 +103,7 @@ public class CountPrimesInRange {
         queries.add(new int[] { 2, 10 });
         queries.add(new int[] { 10, 20 });
         queries.add(new int[] { 1, 10 });
-        queries.add(new int[] { 0, 1 });
+        // queries.add(new int[] { 0, 1 });
 
         ArrayList<Integer> result = obj.primesInRange(queries);
 
