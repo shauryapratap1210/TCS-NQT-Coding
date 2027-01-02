@@ -48,6 +48,10 @@ public class PrimeFactorisation {
 
         return result;
 
+        // Time Complexity:O(Nlog logN)+O(QlogN) where Q is length of Queries and
+        // N=maxVal
+        // Space Complexity:O(N+QlogN)
+
     }
 
     private List<Integer> getfactors(int x, int spf[]) {
